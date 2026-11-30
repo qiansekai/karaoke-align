@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Models and alignment caches (download, never commit)
+models/
+.hf/
+.cache/
+*.npz
+
+# Media: audio, video and generated alignment output never enter the repo
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.mp4
+*.mkv
+out/
+.dev-run/
+examples/out/
+
+# Local editor settings
+.vscode/
+.idea/
+.DS_Store

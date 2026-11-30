@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "karaoke-align"
+version = "0.1.0"
+description = "Line-level forced alignment for Japanese karaoke lyrics"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [{ name = "qiansekai" }]
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    "transformers>=4.40,<6",
+    "soundfile>=0.12",
+    "pykakasi>=2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+karaoke-align = "karaoke_align.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/qiansekai/karaoke-align"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/karaoke_align"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
